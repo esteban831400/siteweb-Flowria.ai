@@ -306,7 +306,10 @@
                         <textarea name="message" class="form-control" placeholder="Message" required></textarea>
                     </div>
                 </div>
+                <!-- Champ Honeypot (Captcha invisible contre le spam) -->
+                <input type="text" name="_honey" style="display:none">
                 <input type="hidden" name="_captcha" value="false">
+                
                 <button type="submit" class="btn-submit">Envoyer ma demande →</button>
             </form>
         </div>
@@ -321,6 +324,27 @@
             <a href="mailto:contact.flowria.ai@gmail.com">contact.flowria.ai@gmail.com</a>
         </div>
     </footer>
+
+    <!-- Assistant IA / Chatbot -->
+    <div class="assistant-bubble" id="assistantBubble" title="Besoin d'aide ?">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </div>
+    
+    <div class="assistant-chat" id="assistantChat">
+        <div class="chat-header">
+            <h4>Assistant Flowria</h4>
+            <button id="closeChat">×</button>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <p class="bot-msg">Bonjour ! Comment puis-je vous aider aujourd'hui ?</p>
+        </div>
+        <div class="chat-footer">
+            <input type="text" id="chatInput" placeholder="Écrivez votre message...">
+            <button id="sendChat">→</button>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>

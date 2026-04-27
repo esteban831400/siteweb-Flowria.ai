@@ -34,4 +34,55 @@ document.addEventListener('DOMContentLoaded', () => {
             starsContainer.appendChild(star);
         }
     }
+
+    // Assistant Chatbot Logic
+    const assistantBubble = document.getElementById('assistantBubble');
+    const assistantChat = document.getElementById('assistantChat');
+    const closeChat = document.getElementById('closeChat');
+    const sendChat = document.getElementById('sendChat');
+    const chatInput = document.getElementById('chatInput');
+    const chatBody = document.getElementById('chatBody');
+
+    if (assistantBubble && assistantChat) {
+        // Toggle chat
+        assistantBubble.addEventListener('click', () => {
+            assistantChat.classList.toggle('active');
+        });
+
+        // Close chat
+        closeChat.addEventListener('click', () => {
+            assistantChat.classList.remove('active');
+        });
+
+        // Send message functionality
+        const sendMessage = () => {
+            const text = chatInput.value.trim();
+            if (text === '') return;
+
+            // Append user message
+            const userMsg = document.createElement('p');
+            userMsg.classList.add('user-msg');
+            userMsg.textContent = text;
+            chatBody.appendChild(userMsg);
+
+            chatInput.value = '';
+            chatBody.scrollTop = chatBody.scrollHeight;
+
+            // Simulate bot response
+            setTimeout(() => {
+                const botMsg = document.createElement('p');
+                botMsg.classList.add('bot-msg');
+                botMsg.textContent = "Merci pour votre message ! Un conseiller va vous répondre rapidement.";
+                chatBody.appendChild(botMsg);
+                chatBody.scrollTop = chatBody.scrollHeight;
+            }, 1000);
+        };
+
+        sendChat.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    }
 });
