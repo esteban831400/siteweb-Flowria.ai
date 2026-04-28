@@ -64,11 +64,11 @@
     <!-- SECTION 2 - STATS -->
     <section class="stats">
         <div class="stat-item">
-            <div class="stat-number">50+</div>
+            <div class="stat-number">+50</div>
             <div class="stat-label">Clients satisfaits</div>
         </div>
         <div class="stat-item">
-            <div class="stat-number">30+</div>
+            <div class="stat-number">+30</div>
             <div class="stat-label">Avis clients</div>
         </div>
         <div class="stat-item">
@@ -89,25 +89,61 @@
             <p>Des services sur-mesure pour accompagner votre croissance.</p>
         </div>
         <div class="services-grid">
-            <div class="service-card">
+            <div class="service-card" data-service="auto">
                 <div class="service-icon">🤖</div>
                 <h3>Automatisation & IA</h3>
                 <p>Workflows n8n/Make, agents IA, intégrations API. Automatisez tout, gagnez du temps.</p>
+                <div class="service-details" style="display:none;">
+                    <h4>Optimisez chaque seconde de votre activité</h4>
+                    <p>L'automatisation n'est plus une option, c'est un levier de croissance indispensable. Nous créons des ponts intelligents entre vos outils préférés (CRM, emails, réseaux sociaux, facturation) pour éliminer les tâches répétitives.</p>
+                    <ul>
+                        <li><strong>Workflows complexes :</strong> Synchronisation automatique de données entre des dizaines d'applications via Make ou n8n.</li>
+                        <li><strong>Agents IA spécialisés :</strong> Des assistants capables de trier vos emails, répondre aux questions techniques ou générer des rapports.</li>
+                        <li><strong>Intégration API :</strong> Nous connectons vos logiciels propriétaires aux technologies IA de pointe (OpenAI, Anthropic).</li>
+                    </ul>
+                </div>
             </div>
-            <div class="service-card">
+            <div class="service-card" data-service="reception">
                 <div class="service-icon">📞</div>
                 <h3>Réceptionniste IA</h3>
                 <p>Standard 24/7 qui répond, qualifie et fixe des RDV automatiquement.</p>
+                <div class="service-details" style="display:none;">
+                    <h4>Ne perdez plus jamais un prospect</h4>
+                    <p>Votre entreprise reste ouverte 24h/24, 7j/7 sans aucun coût salarial supplémentaire. Nos réceptionnistes IA vocaux ou textuels gèrent vos appels et messages avec une fluidité humaine.</p>
+                    <ul>
+                        <li><strong>Qualification instantanée :</strong> L'IA pose les bonnes questions pour savoir si le prospect est qualifié avant de vous déranger.</li>
+                        <li><strong>Prise de rendez-vous :</strong> Connexion directe avec votre calendrier (Calendly, Google Calendar) pour fixer des appels sans intervention humaine.</li>
+                        <li><strong>Multilingue :</strong> Répondez à vos clients dans le monde entier, quelle que soit leur langue.</li>
+                    </ul>
+                </div>
             </div>
-            <div class="service-card">
+            <div class="service-card" data-service="app">
                 <div class="service-icon">💻</div>
                 <h3>Applications Web</h3>
                 <p>CRM sur-mesure, portails clients, dashboards rapides et sécurisés.</p>
+                <div class="service-details" style="display:none;">
+                    <h4>Des outils taillés pour vos processus</h4>
+                    <p>Parfois, les outils du marché ne suffisent pas. Nous développons des applications métiers spécifiques qui s'adaptent à vos méthodes de travail, et non l'inverse.</p>
+                    <ul>
+                        <li><strong>Dashboards IA :</strong> Visualisez vos performances avec des analyses prédictives générées par l'intelligence artificielle.</li>
+                        <li><strong>Portails Clients :</strong> Offrez à vos clients un espace dédié professionnel, sécurisé et automatisé.</li>
+                        <li><strong>Architecture moderne :</strong> Utilisation de frameworks rapides (React, Next.js) et sécurisés pour une expérience utilisateur premium.</li>
+                    </ul>
+                </div>
             </div>
-            <div class="service-card">
+            <div class="service-card" data-service="site">
                 <div class="service-icon">🌐</div>
                 <h3>Sites Web Professionnels</h3>
                 <p>Rapides, pensés pour convertir et intégrés à votre écosystème digital.</p>
+                <div class="service-details" style="display:none;">
+                    <h4>L'excellence visuelle au service de la performance</h4>
+                    <p>Un site web n'est pas qu'une vitrine, c'est votre meilleur commercial. Nous concevons des expériences immersives qui captent l'attention et transforment les visiteurs en clients.</p>
+                    <ul>
+                        <li><strong>Design Premium :</strong> Esthétique moderne avec animations fluides pour renforcer votre image de marque.</li>
+                        <li><strong>SEO & Performance :</strong> Optimisation technique poussée pour un chargement ultra-rapide et un meilleur référencement Google.</li>
+                        <li><strong>Conversion par l'IA :</strong> Intégration native de chatbots intelligents et de formulaires dynamiques pour maximiser vos leads.</li>
+                    </ul>
+                </div>
             </div>
         </div>
     </section>
@@ -343,6 +379,17 @@
         <div class="chat-footer">
             <input type="text" id="chatInput" placeholder="Écrivez votre message...">
             <button id="sendChat">→</button>
+        </div>
+    </div>
+
+    <!-- Modal pour les détails des services -->
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+            <div class="modal-footer">
+                <a href="#contact" class="btn btn-primary close-modal-btn">Démarrer ce projet</a>
+            </div>
         </div>
     </div>
 
