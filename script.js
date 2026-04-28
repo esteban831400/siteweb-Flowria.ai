@@ -44,6 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const chatBody = document.getElementById('chatBody');
 
     const flowriaKnowledge = [
+        { keywords: ['oui', 'ok', 'd\'accord', 'volontiers', 'yes', 'ouais', 'vas-y'], response: "C'est noté ! Vous pouvez nous contacter directement par email ici : <a href='mailto:contact.flowria.ai@gmail.com' class='chat-link'>contact.flowria.ai@gmail.com</a>. Un conseiller reviendra vers vous très rapidement." },
         { keywords: ['prix', 'tarif', 'offre', 'combien', 'coût'], response: "Nous proposons deux offres principales : l'offre 'Développement' pour démarrer rapidement avec un suivi personnalisé, et l'offre 'Sur-mesure' pour des projets IA complexes et des automatisations avancées. Souhaitez-vous un devis personnalisé ?" },
         { keywords: ['service', 'faites', 'proposez', 'pouvez'], response: "Flowria.ai est expert en Automatisation & IA (Make/n8n), Réceptionnistes IA vocaux, Applications Web sur-mesure et Sites Web Premium. Quel domaine vous intéresse le plus ?" },
         { keywords: ['automatisation', 'make', 'n8n', 'workflow'], response: "Nous utilisons Make et n8n pour connecter vos outils (CRM, Gmail, Slack, etc.) et automatiser vos processus répétitifs. Cela permet de gagner des dizaines d'heures par semaine." },
@@ -86,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 const botMsg = document.createElement('p');
                 botMsg.classList.add('bot-msg');
-                botMsg.textContent = getAIResponse(text);
+                botMsg.innerHTML = getAIResponse(text);
                 chatBody.appendChild(botMsg);
                 chatBody.scrollTop = chatBody.scrollHeight;
             }, 800);

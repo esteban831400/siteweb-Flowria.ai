@@ -903,6 +903,16 @@ option {
   max-width: 85%;
 }
 
+.chat-link {
+  color: var(--cyan);
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.chat-link:hover {
+  color: #fff;
+}
+
 .user-msg {
   background: var(--gradient-main);
   padding: 10px 14px;
